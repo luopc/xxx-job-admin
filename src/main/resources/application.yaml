@@ -1,5 +1,5 @@
 server:
-  port: 8180
+  port: 8280
   servlet:
     context-path: /xxl-job-admin
 
@@ -37,14 +37,13 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
     tags-sorter: alpha
-    operations-sorter: alpha
+    operations-sorter: method
     show-extensions: true
     enabled: true
   api-docs:
-    path: /v3/api-docs
+    path: /v3/swagger-docs
     enabled: true
   default-flat-param-object: true
-
 
 spring:
   # 允许bean定义覆盖
@@ -71,22 +70,6 @@ spring:
     settings:
       number_format: 0.##########
       new_builtin_class_resolver: safer
-### xxl-job, email
-  mail:
-    host: smtp.qq.com
-    port: 25
-    username: xxx@qq.com
-    from: xxx@qq.com
-    password: xxx
-    properties:
-      mail:
-        SMTP:
-          auth: true
-          STARTTLS:
-            enable: true
-            required: true
-          socketFactory:
-            class: javax.net.ssl.SSLSocketFactory
 
 mybatis:
   mapper-locations: classpath:/mapper/*Mapper.xml
@@ -97,7 +80,7 @@ xxl:
     accessToken: default_token
     timeout: 3
     ### xxl-job, i18n (default is zh_CN, and you can choose "zh_CN", "zh_TC" and "en")
-    i18n: zh_CN
+    i18n: en
     triggerpool:
       fast:
         max: 300
@@ -111,6 +94,6 @@ xxl-sso:
     timeout: 604800000
   client:
     excluded:
-      paths: /exclude/paths
+      paths: /v3/**,/swagger-ui.html,/swagger-ui/**
     login:
       path: /auth/login

@@ -10,24 +10,24 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class SpringDocExampleConfig {
+public class SpringDocAdminConfig {
 
     @Bean
-    public OpenAPI myExampleAPI() {
+    public OpenAPI serviceAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("这只是一个示例项目")
-                        .description("Hello, 这是一个示例项目，用于演示如何在Spring Boot项目中集成Swagger3和OpenAPI文档。")
-                        .version("v1.0.0")
+                        .title("XXL-JOB 分布式任务调度平台")
+                        .description("XXL-JOB是一个分布式任务调度平台，其核心设计目标是开发迅速、学习简单、轻量级、易扩展。")
+                        .version("v3.0.0")
                         .license(new License()
-                                .name("许可协议")
-                                .url("https://No.9527.top"))
+                                .name("Licensed under the GNU General Public License (GPL) v3.")
+                                .url("https://github.com/xuxueli/xxl-job/blob/master/LICENSE"))
                         .contact(new Contact()
-                                .name("编号9527")
-                                .email("No.9527@gmail.com")))
+                                .name("xuxueli")
+                                .email("https://www.xuxueli.com/page/community.html")))
                 .externalDocs(new ExternalDocumentation()
-                        .description("编号9527的博客")
-                        .url("https://No.9527.top"));
+                        .description("中文文档")
+                        .url("https://www.xuxueli.com/xxl-job/"));
     }
 
     @Bean

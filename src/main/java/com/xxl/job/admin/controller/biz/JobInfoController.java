@@ -19,6 +19,10 @@ import com.xxl.tool.core.DateTool;
 import com.xxl.tool.core.StringTool;
 import com.xxl.tool.response.PageModel;
 import com.xxl.tool.response.Response;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.Parameters;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
@@ -37,6 +41,7 @@ import java.util.List;
  * index controller
  * @author xuxueli 2015-12-19 16:13:16
  */
+@Tag(name = "JobInfoController", description = "样例模版")
 @Controller
 @RequestMapping("/jobinfo")
 public class JobInfoController {
@@ -46,7 +51,11 @@ public class JobInfoController {
 	private XxlJobGroupMapper xxlJobGroupMapper;
 	@Resource
 	private XxlJobService xxlJobService;
-	
+
+	@Operation(summary = "获取单条记录", description = "不需要登录后访问")
+	@Parameters({
+			@Parameter(name = "name", description = "用户姓名")
+	})
 	@RequestMapping
 	public String index(HttpServletRequest request, Model model, @RequestParam(value = "jobGroup", required = false, defaultValue = "-1") int jobGroup) {
 
@@ -95,7 +104,7 @@ public class JobInfoController {
 		// page
 		return xxlJobService.pageList(offset, pagesize, jobGroup, triggerStatus, jobDesc, executorHandler, author);
 	}
-	
+
 	@RequestMapping("/insert")
 	@ResponseBody
 	public Response<String> add(HttpServletRequest request, XxlJobInfo jobInfo) {
@@ -115,7 +124,7 @@ public class JobInfoController {
 		// opt
 		return xxlJobService.update(jobInfo, loginInfo);
 	}
-	
+
 	@RequestMapping("/delete")
 	@ResponseBody
 	public Response<String> delete(HttpServletRequest request, @RequestParam("ids[]") List<Integer> ids) {
@@ -129,7 +138,7 @@ public class JobInfoController {
 		Response<LoginInfo> loginInfoResponse = XxlSsoHelper.loginCheckWithAttr(request);
 		return xxlJobService.remove(ids.get(0), loginInfoResponse.getData());
 	}
-	
+
 	@RequestMapping("/stop")
 	@ResponseBody
 	public Response<String> pause(HttpServletRequest request, @RequestParam("ids[]") List<Integer> ids) {
@@ -143,7 +152,7 @@ public class JobInfoController {
 		Response<LoginInfo> loginInfoResponse = XxlSsoHelper.loginCheckWithAttr(request);
 		return xxlJobService.stop(ids.get(0), loginInfoResponse.getData());
 	}
-	
+
 	@RequestMapping("/start")
 	@ResponseBody
 	public Response<String> start(HttpServletRequest request, @RequestParam("ids[]") List<Integer> ids) {
@@ -157,7 +166,7 @@ public class JobInfoController {
 		Response<LoginInfo> loginInfoResponse = XxlSsoHelper.loginCheckWithAttr(request);
 		return xxlJobService.start(ids.get(0), loginInfoResponse.getData());
 	}
-	
+
 	@RequestMapping("/trigger")
 	@ResponseBody
 	public Response<String> triggerJob(HttpServletRequest request,

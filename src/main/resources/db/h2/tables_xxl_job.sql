@@ -1,4 +1,4 @@
--- 执行器信息表
+-- Executor info table
 CREATE TABLE xxl_job_group
 (
     id           INT NOT NULL AUTO_INCREMENT,
@@ -10,7 +10,7 @@ CREATE TABLE xxl_job_group
     PRIMARY KEY (id)
 );
 
--- 执行器注册表
+-- Executor registry table
 CREATE TABLE xxl_job_registry
 (
     id             INT NOT NULL AUTO_INCREMENT,

@@ -35,7 +35,6 @@ import java.util.stream.Collectors;
  *
  * @author xuxueli 2015-12-19 16:13:16
  */
-@Tag(name = "IndexController", description = "样例模版")
 @Controller
 public class IndexController {
 
@@ -45,10 +44,6 @@ public class IndexController {
 	/**
 	 * index
 	 */
-	@Operation(summary = "获取单条记录", description = "不需要登录后访问")
-	@Parameters({
-			@Parameter(name = "name", description = "用户姓名")
-	})
 	@RequestMapping("/")
 	@XxlSso
 	public String index(HttpServletRequest request, Model model) {

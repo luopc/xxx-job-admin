@@ -3,6 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.luopc.platform.admin</groupId>
     <artifactId>xxl-job-admin</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
     <name>xxl-job-admin</name>
     <description>Infra modules for xxx-job services</description>
@@ -63,11 +64,6 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-freemarker</artifactId>
         </dependency>
-        <!-- mail-starter -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-mail</artifactId>
-        </dependency>
         <!-- starter-actuator -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -125,7 +121,7 @@
         <dependency>
             <groupId>cn.hutool</groupId>
             <artifactId>hutool-all</artifactId>
-            <version>5.7.5</version>
+            <version>5.8.42</version>
         </dependency>
 
     </dependencies>
