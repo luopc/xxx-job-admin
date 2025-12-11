@@ -3,7 +3,7 @@ CREATE TABLE xxl_job_group
 (
     id           INT NOT NULL AUTO_INCREMENT,
     app_name     VARCHAR(64) NOT NULL COMMENT 'Executor AppName',
-    title        VARCHAR(12) NOT NULL COMMENT 'Executor title',
+    title        VARCHAR(200) NOT NULL COMMENT 'Executor title',
     address_type TINYINT NOT NULL DEFAULT 0 COMMENT 'Executor address type: 0=auto-register, 1=manual entry',
     address_list TEXT COMMENT 'Executor address list, multiple addresses separated by commas',
     update_time  DATETIME DEFAULT NULL,
@@ -125,33 +125,33 @@ CREATE TABLE xxl_job_user
 
 -- 初始化数据（移除反引号，适配MySQL兼容模式）
 INSERT INTO xxl_job_group(id, app_name, title, address_type, address_list, update_time)
-VALUES (1, 'xxl-job-executor-sample', '通用执行器Sample', 0, NULL, NOW()),
-       (2, 'xxl-job-executor-sample-ai', 'AI执行器Sample', 0, NULL, NOW());
+VALUES (1, 'xxl-job-executor-sample', 'General Executor Sample', 0, NULL, NOW()),
+       (2, 'xxl-job-executor-sample-ai', 'AI Executor Sample', 0, NULL, NOW());
 
 INSERT INTO xxl_job_info(id, job_group, job_desc, add_time, update_time, author, alarm_email,
                          schedule_type, schedule_conf, misfire_strategy, executor_route_strategy,
                          executor_handler, executor_param, executor_block_strategy, executor_timeout,
                          executor_fail_retry_count, glue_type, glue_source, glue_remark, glue_updatetime,
                          child_jobid)
-VALUES (1, 1, '示例任务01', NOW(), NOW(), 'XXL', '', 'CRON', '0 0 0 * * ? *',
-        'DO_NOTHING', 'FIRST', 'demoJobHandler', '', 'SERIAL_EXECUTION', 0, 0, 'BEAN', '', 'GLUE代码初始化',
+VALUES (1, 1, 'Sample Job 01', NOW(), NOW(), 'XXL', '', 'CRON', '0 0 0 * * ? *',
+        'DO_NOTHING', 'FIRST', 'demoJobHandler', '', 'SERIAL_EXECUTION', 0, 0, 'BEAN', '', 'GLUE code initialization',
         NOW(), ''),
-       (2, 2, 'Ollama示例任务01', NOW(), NOW(), 'XXL', '', 'NONE', '',
+       (2, 2, 'Ollama Sample Job 01', NOW(), NOW(), 'XXL', '', 'NONE', '',
         'DO_NOTHING', 'FIRST', 'ollamaJobHandler', '{
-    "input": "慢SQL问题分析思路",
-    "prompt": "你是一个研发工程师，擅长解决技术类问题。",
+    "input": "Slow SQL problem analysis ideas",
+    "prompt": "You are a R&D engineer, good at solving technical problems.",
     "model": "qwen3:0.6b"
-}', 'SERIAL_EXECUTION', 0, 0, 'BEAN', '', 'GLUE代码初始化',
+}', 'SERIAL_EXECUTION', 0, 0, 'BEAN', '', 'GLUE code initialization',
         NOW(), ''),
-       (3, 2, 'Dify示例任务', NOW(), NOW(), 'XXL', '', 'NONE', '',
+       (3, 2, 'Dify Sample Job', NOW(), NOW(), 'XXL', '', 'NONE', '',
         'DO_NOTHING', 'FIRST', 'difyWorkflowJobHandler', '{
     "inputs":{
-        "input":"查询班级各学科前三名"
+        "input":"Query the top three students in each subject of the class"
     },
     "user": "xxl-job",
     "baseUrl": "http://localhost/v1",
     "apiKey": "app-OUVgNUOQRIMokfmuJvBJoUTN"
-}', 'SERIAL_EXECUTION', 0, 0, 'BEAN', '', 'GLUE代码初始化',
+}', 'SERIAL_EXECUTION', 0, 0, 'BEAN', '', 'GLUE code initialization',
         NOW(), '');
 
 INSERT INTO xxl_job_user(id, username, password, role, permission)

@@ -54,7 +54,7 @@ spring:
     version: '@project.version@'
   profiles:
     active: '@profiles.active@'
-    include: h2
+    include: mysql
   mvc:
     servlet:
       load-on-startup: 0

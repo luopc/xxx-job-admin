@@ -104,7 +104,7 @@ public class XxlJobAdminBootstrap implements InitializingBean, DisposableBean {
         jobScheduleHelper = new JobScheduleHelper();
         jobScheduleHelper.start();
 
-        logger.info(">>>>>>>>> xxl-job admin start success.");
+        logger.info(">>>>>>>>>>> xxl-job admin start success.");
     }
 
     /**
