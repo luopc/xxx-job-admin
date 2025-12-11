@@ -2,10 +2,10 @@
 CREATE TABLE xxl_job_group
 (
     id           INT NOT NULL AUTO_INCREMENT,
-    app_name     VARCHAR(64) NOT NULL COMMENT '执行器AppName',
-    title        VARCHAR(12) NOT NULL COMMENT '执行器名称',
-    address_type TINYINT NOT NULL DEFAULT 0 COMMENT '执行器地址类型：0=自动注册、1=手动录入',
-    address_list TEXT COMMENT '执行器地址列表，多地址逗号分隔',
+    app_name     VARCHAR(64) NOT NULL COMMENT 'Executor AppName',
+    title        VARCHAR(12) NOT NULL COMMENT 'Executor title',
+    address_type TINYINT NOT NULL DEFAULT 0 COMMENT 'Executor address type: 0=auto-register, 1=manual entry',
+    address_list TEXT COMMENT 'Executor address list, multiple addresses separated by commas',
     update_time  DATETIME DEFAULT NULL,
     PRIMARY KEY (id)
 );
@@ -22,67 +22,67 @@ CREATE TABLE xxl_job_registry
     UNIQUE INDEX i_g_k_v (registry_group, registry_key, registry_value)
 );
 
--- 任务信息表
+-- Job info table
 CREATE TABLE xxl_job_info
 (
     id                        INT NOT NULL AUTO_INCREMENT,
-    job_group                 INT NOT NULL COMMENT '执行器主键ID',
-    job_desc                  VARCHAR(255) NOT NULL,
-    add_time                  DATETIME DEFAULT NULL,
-    update_time               DATETIME DEFAULT NULL,
-    author                    VARCHAR(64) DEFAULT NULL COMMENT '作者',
-    alarm_email               VARCHAR(255) DEFAULT NULL COMMENT '报警邮件',
-    schedule_type             VARCHAR(50)  NOT NULL DEFAULT 'NONE' COMMENT '调度类型',
-    schedule_conf             VARCHAR(128) DEFAULT NULL COMMENT '调度配置，值含义取决于调度类型',
-    misfire_strategy          VARCHAR(50)  NOT NULL DEFAULT 'DO_NOTHING' COMMENT '调度过期策略',
-    executor_route_strategy   VARCHAR(50) DEFAULT NULL COMMENT '执行器路由策略',
-    executor_handler          VARCHAR(255) DEFAULT NULL COMMENT '执行器任务handler',
-    executor_param            VARCHAR(512) DEFAULT NULL COMMENT '执行器任务参数',
-    executor_block_strategy   VARCHAR(50) DEFAULT NULL COMMENT '阻塞处理策略',
-    executor_timeout          INT NOT NULL DEFAULT 0 COMMENT '任务执行超时时间，单位秒',
-    executor_fail_retry_count INT NOT NULL DEFAULT 0 COMMENT '失败重试次数',
-    glue_type                 VARCHAR(50)  NOT NULL COMMENT 'GLUE类型',
-    glue_source               TEXT COMMENT 'GLUE源代码',
-    glue_remark               VARCHAR(128) DEFAULT NULL COMMENT 'GLUE备注',
-    glue_updatetime           DATETIME DEFAULT NULL COMMENT 'GLUE更新时间',
-    child_jobid               VARCHAR(255) DEFAULT NULL COMMENT '子任务ID，多个逗号分隔',
-    trigger_status            TINYINT NOT NULL DEFAULT 0 COMMENT '调度状态：0-停止，1-运行',
-    trigger_last_time         BIGINT NOT NULL DEFAULT 0 COMMENT '上次调度时间',
-    trigger_next_time         BIGINT NOT NULL DEFAULT 0 COMMENT '下次调度时间',
+    job_group                 INT NOT NULL COMMENT 'Executor primary key ID',
+    job_desc                  VARCHAR(255) NOT NULL COMMENT 'Job description',
+    add_time                  DATETIME DEFAULT NULL COMMENT 'Add time',
+    update_time               DATETIME DEFAULT NULL COMMENT 'Update time',
+    author                    VARCHAR(64) DEFAULT NULL COMMENT 'Author',
+    alarm_email               VARCHAR(255) DEFAULT NULL COMMENT 'Alarm email',
+    schedule_type             VARCHAR(50)  NOT NULL DEFAULT 'NONE' COMMENT 'Schedule type',
+    schedule_conf             VARCHAR(128) DEFAULT NULL COMMENT 'Schedule configuration, value meaning depends on schedule type',
+    misfire_strategy          VARCHAR(50)  NOT NULL DEFAULT 'DO_NOTHING' COMMENT 'Misfire strategy',
+    executor_route_strategy   VARCHAR(50) DEFAULT NULL COMMENT 'Executor routing strategy',
+    executor_handler          VARCHAR(255) DEFAULT NULL COMMENT 'Executor task handler',
+    executor_param            VARCHAR(512) DEFAULT NULL COMMENT 'Executor task parameters',
+    executor_block_strategy   VARCHAR(50) DEFAULT NULL COMMENT 'Block handling strategy',
+    executor_timeout          INT NOT NULL DEFAULT 0 COMMENT 'Task execution timeout, unit: seconds',
+    executor_fail_retry_count INT NOT NULL DEFAULT 0 COMMENT 'Number of failure retries',
+    glue_type                 VARCHAR(50)  NOT NULL COMMENT 'GLUE type',
+    glue_source               TEXT COMMENT 'GLUE source code',
+    glue_remark               VARCHAR(128) DEFAULT NULL COMMENT 'GLUE remarks',
+    glue_updatetime           DATETIME DEFAULT NULL COMMENT 'GLUE update time',
+    child_jobid               VARCHAR(255) DEFAULT NULL COMMENT 'Subtask ID, multiple separated by commas',
+    trigger_status            TINYINT NOT NULL DEFAULT 0 COMMENT 'Schedule status: 0-stopped, 1-running',
+    trigger_last_time         BIGINT NOT NULL DEFAULT 0 COMMENT 'Last schedule time',
+    trigger_next_time         BIGINT NOT NULL DEFAULT 0 COMMENT 'Next schedule time',
     PRIMARY KEY (id)
 );
 
--- 任务GLUE日志表
+-- Job GLUE log table
 CREATE TABLE xxl_job_logglue
 (
     id          INT NOT NULL AUTO_INCREMENT,
-    job_id      INT NOT NULL COMMENT '任务，主键ID',
-    glue_type   VARCHAR(50) DEFAULT NULL COMMENT 'GLUE类型',
-    glue_source TEXT COMMENT 'GLUE源代码',
-    glue_remark VARCHAR(128) NOT NULL COMMENT 'GLUE备注',
-    add_time    DATETIME DEFAULT NULL,
-    update_time DATETIME DEFAULT NULL,
+    job_id      INT NOT NULL COMMENT 'Job, primary key ID',
+    glue_type   VARCHAR(50) DEFAULT NULL COMMENT 'GLUE type',
+    glue_source TEXT COMMENT 'GLUE source code',
+    glue_remark VARCHAR(128) NOT NULL COMMENT 'GLUE remarks',
+    add_time    DATETIME DEFAULT NULL COMMENT 'Add time',
+    update_time DATETIME DEFAULT NULL COMMENT 'Update time',
     PRIMARY KEY (id)
 );
 
--- 任务执行日志表
+-- Job execution log table
 CREATE TABLE xxl_job_log
 (
     id                        BIGINT NOT NULL AUTO_INCREMENT,
-    job_group                 INT NOT NULL COMMENT '执行器主键ID',
-    job_id                    INT NOT NULL COMMENT '任务，主键ID',
-    executor_address          VARCHAR(255) DEFAULT NULL COMMENT '执行器地址，本次执行的地址',
-    executor_handler          VARCHAR(255) DEFAULT NULL COMMENT '执行器任务handler',
-    executor_param            VARCHAR(512) DEFAULT NULL COMMENT '执行器任务参数',
-    executor_sharding_param   VARCHAR(20) DEFAULT NULL COMMENT '执行器任务分片参数，格式如 1/2',
-    executor_fail_retry_count INT NOT NULL DEFAULT 0 COMMENT '失败重试次数',
-    trigger_time              DATETIME DEFAULT NULL COMMENT '调度-时间',
-    trigger_code              INT NOT NULL COMMENT '调度-结果',
-    trigger_msg               TEXT COMMENT '调度-日志',
-    handle_time               DATETIME DEFAULT NULL COMMENT '执行-时间',
-    handle_code               INT NOT NULL COMMENT '执行-状态',
-    handle_msg                TEXT COMMENT '执行-日志',
-    alarm_status              TINYINT NOT NULL DEFAULT 0 COMMENT '告警状态：0-默认、1-无需告警、2-告警成功、3-告警失败',
+    job_group                 INT NOT NULL COMMENT 'Executor primary key ID',
+    job_id                    INT NOT NULL COMMENT 'Job, primary key ID',
+    executor_address          VARCHAR(255) DEFAULT NULL COMMENT 'Executor address, address of this execution',
+    executor_handler          VARCHAR(255) DEFAULT NULL COMMENT 'Executor task handler',
+    executor_param            VARCHAR(512) DEFAULT NULL COMMENT 'Executor task parameters',
+    executor_sharding_param   VARCHAR(20) DEFAULT NULL COMMENT 'Executor task sharding parameter, format like 1/2',
+    executor_fail_retry_count INT NOT NULL DEFAULT 0 COMMENT 'Number of failure retries',
+    trigger_time              DATETIME DEFAULT NULL COMMENT 'Schedule-time',
+    trigger_code              INT NOT NULL COMMENT 'Schedule-result',
+    trigger_msg               TEXT COMMENT 'Schedule-log',
+    handle_time               DATETIME DEFAULT NULL COMMENT 'Execution-time',
+    handle_code               INT NOT NULL COMMENT 'Execution-status',
+    handle_msg                TEXT COMMENT 'Execution-log',
+    alarm_status              TINYINT NOT NULL DEFAULT 0 COMMENT 'Alarm status: 0-default, 1-no alarm needed, 2-alarm successful, 3-alarm failed',
     PRIMARY KEY (id),
     INDEX I_trigger_time (trigger_time),
     INDEX I_handle_code (handle_code),
@@ -90,35 +90,35 @@ CREATE TABLE xxl_job_log
     INDEX I_job_id (job_id)
 );
 
--- 任务执行日志报表
+-- Job execution log report
 CREATE TABLE xxl_job_log_report
 (
     id            INT NOT NULL AUTO_INCREMENT,
-    trigger_day   DATETIME DEFAULT NULL COMMENT '调度-时间',
-    running_count INT NOT NULL DEFAULT 0 COMMENT '运行中-日志数量',
-    suc_count     INT NOT NULL DEFAULT 0 COMMENT '执行成功-日志数量',
-    fail_count    INT NOT NULL DEFAULT 0 COMMENT '执行失败-日志数量',
-    update_time   DATETIME DEFAULT NULL,
+    trigger_day   DATETIME DEFAULT NULL COMMENT 'Schedule-time',
+    running_count INT NOT NULL DEFAULT 0 COMMENT 'Running-log count',
+    suc_count     INT NOT NULL DEFAULT 0 COMMENT 'Successful execution-log count',
+    fail_count    INT NOT NULL DEFAULT 0 COMMENT 'Failed execution-log count',
+    update_time   DATETIME DEFAULT NULL COMMENT 'Update time',
     PRIMARY KEY (id),
     UNIQUE INDEX i_trigger_day (trigger_day)
 );
 
--- 调度锁表
+-- Schedule lock table
 CREATE TABLE xxl_job_lock
 (
-    lock_name VARCHAR(50) NOT NULL COMMENT '锁名称',
+    lock_name VARCHAR(50) NOT NULL COMMENT 'Lock name',
     PRIMARY KEY (lock_name)
 );
 
--- 系统用户表
+-- System user table
 CREATE TABLE xxl_job_user
 (
     id         INT NOT NULL AUTO_INCREMENT,
-    username   VARCHAR(50) NOT NULL COMMENT '账号',
-    password   VARCHAR(100) NOT NULL COMMENT '密码加密信息',
-    token      VARCHAR(100) DEFAULT NULL COMMENT '登录token',
-    role       TINYINT NOT NULL COMMENT '角色：0-普通用户、1-管理员',
-    permission VARCHAR(255) DEFAULT NULL COMMENT '权限：执行器ID列表，多个逗号分割',
+    username   VARCHAR(50) NOT NULL COMMENT 'Account',
+    password   VARCHAR(100) NOT NULL COMMENT 'Password encryption information',
+    token      VARCHAR(100) DEFAULT NULL COMMENT 'Login token',
+    role       TINYINT NOT NULL COMMENT 'Role: 0-ordinary user, 1-administrator',
+    permission VARCHAR(255) DEFAULT NULL COMMENT 'Permissions: executor ID list, multiple separated by commas',
     PRIMARY KEY (id),
     UNIQUE INDEX i_username (username)
 );
