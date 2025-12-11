@@ -1,0 +1,116 @@
+server:
+  port: 8180
+  servlet:
+    context-path: /xxl-job-admin
+
+management:
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: [ 'prometheus','health', 'info' ]
+        exclude: [ 'shutdown' ]
+      path-mapping:
+        prometheus: prometheus
+        health: health
+        info: info
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      access: read_only
+    info:
+      access: read_only
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  health:
+    mail:
+      enabled: false
+
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    show-extensions: true
+    enabled: true
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  default-flat-param-object: true
+
+
+spring:
+  # 允许bean定义覆盖
+  #  main:
+  #    allow-bean-definition-overriding: true
+  application:
+    name: xxl-job-admin
+    version: '@project.version@'
+  profiles:
+    active: '@profiles.active@'
+    include: h2
+  mvc:
+    servlet:
+      load-on-startup: 0
+    static-path-pattern: /static/**
+  web:
+    resources:
+      static-locations: classpath:/static/
+  freemarker:
+    templateLoaderPath: classpath:/templates/
+    suffix: .ftl
+    charset: UTF-8
+    request-context-attribute: request
+    settings:
+      number_format: 0.##########
+      new_builtin_class_resolver: safer
+### xxl-job, email
+  mail:
+    host: smtp.qq.com
+    port: 25
+    username: xxx@qq.com
+    from: xxx@qq.com
+    password: xxx
+    properties:
+      mail:
+        SMTP:
+          auth: true
+          STARTTLS:
+            enable: true
+            required: true
+          socketFactory:
+            class: javax.net.ssl.SSLSocketFactory
+
+mybatis:
+  mapper-locations: classpath:/mapper/*Mapper.xml
+
+### xxl-job, access token
+xxl:
+  job:
+    accessToken: default_token
+    timeout: 3
+    ### xxl-job, i18n (default is zh_CN, and you can choose "zh_CN", "zh_TC" and "en")
+    i18n: zh_CN
+    triggerpool:
+      fast:
+        max: 300
+      slow:
+        max: 200
+    logretentiondays: 30
+
+xxl-sso:
+  token:
+    key: xxl_job_login_token
+    timeout: 604800000
+  client:
+    excluded:
+      paths: /exclude/paths
+    login:
+      path: /auth/login
