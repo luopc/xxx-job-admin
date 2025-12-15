@@ -125,8 +125,11 @@ CREATE TABLE xxl_job_user
 
 -- 初始化数据（移除反引号，适配MySQL兼容模式）
 INSERT INTO xxl_job_group(id, app_name, title, address_type, address_list, update_time)
-VALUES (1, 'xxl-job-executor-sample', 'General Executor Sample', 0, NULL, NOW()),
-       (2, 'xxl-job-executor-sample-ai', 'AI Executor Sample', 0, NULL, NOW());
+VALUES (1, 'simple-job-executor', 'A General Executor Sample', 0, NULL, NOW()),
+       (2, 'sample-ai-executor', 'Sample Executor Sample for AI', 0, NULL, NOW()),
+       (3, 'spring-job-executor', 'Spring Job Sample', 0, NULL, NOW()),
+       (4, 'share-job-executor', 'Share Job Sample', 0, NULL, NOW())
+;
 
 INSERT INTO xxl_job_info(id, job_group, job_desc, add_time, update_time, author, alarm_email,
                          schedule_type, schedule_conf, misfire_strategy, executor_route_strategy,
@@ -135,23 +138,6 @@ INSERT INTO xxl_job_info(id, job_group, job_desc, add_time, update_time, author,
                          child_jobid)
 VALUES (1, 1, 'Sample Job 01', NOW(), NOW(), 'XXL', '', 'CRON', '0 0 0 * * ? *',
         'DO_NOTHING', 'FIRST', 'demoJobHandler', '', 'SERIAL_EXECUTION', 0, 0, 'BEAN', '', 'GLUE code initialization',
-        NOW(), ''),
-       (2, 2, 'Ollama Sample Job 01', NOW(), NOW(), 'XXL', '', 'NONE', '',
-        'DO_NOTHING', 'FIRST', 'ollamaJobHandler', '{
-    "input": "Slow SQL problem analysis ideas",
-    "prompt": "You are a R&D engineer, good at solving technical problems.",
-    "model": "qwen3:0.6b"
-}', 'SERIAL_EXECUTION', 0, 0, 'BEAN', '', 'GLUE code initialization',
-        NOW(), ''),
-       (3, 2, 'Dify Sample Job', NOW(), NOW(), 'XXL', '', 'NONE', '',
-        'DO_NOTHING', 'FIRST', 'difyWorkflowJobHandler', '{
-    "inputs":{
-        "input":"Query the top three students in each subject of the class"
-    },
-    "user": "xxl-job",
-    "baseUrl": "http://localhost/v1",
-    "apiKey": "app-OUVgNUOQRIMokfmuJvBJoUTN"
-}', 'SERIAL_EXECUTION', 0, 0, 'BEAN', '', 'GLUE code initialization',
         NOW(), '');
 
 INSERT INTO xxl_job_user(id, username, password, role, permission)

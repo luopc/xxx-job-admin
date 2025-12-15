@@ -46,15 +46,12 @@ springdoc:
   default-flat-param-object: true
 
 spring:
-  # 允许bean定义覆盖
-  #  main:
-  #    allow-bean-definition-overriding: true
   application:
     name: xxl-job-admin
     version: '@project.version@'
   profiles:
     active: '@profiles.active@'
-    include: mysql
+    include: h2
   mvc:
     servlet:
       load-on-startup: 0
@@ -73,11 +70,13 @@ spring:
 
 mybatis:
   mapper-locations: classpath:/mapper/*Mapper.xml
+  configuration:
+    database-id: true
 
 ### xxl-job, access token
 xxl:
   job:
-    accessToken: default_token
+    accessToken: 8L7kT/nxlM8NKRg8DfnKHPGdlZ80u3mEnRHPfLtVEI0= # 使用 `  openssl rand -base64 32 ` 生成code替换
     timeout: 3
     ### xxl-job, i18n (default is zh_CN, and you can choose "zh_CN", "zh_TC" and "en")
     i18n: en
@@ -91,9 +90,26 @@ xxl:
 xxl-sso:
   token:
     key: xxl_job_login_token
-    timeout: 604800000
+    timeout: 600000
   client:
     excluded:
-      paths: /v3/**,/swagger-ui.html,/swagger-ui/**
+      paths: /h2/**,/v3/**,/swagger-ui.html,/swagger-ui/**
     login:
       path: /auth/login
+
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+server:
+  port: 8180
+
+---
+spring:
+  config:
+    activate:
+      on-profile: uat
+server:
+  port: 8180

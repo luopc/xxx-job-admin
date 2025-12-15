@@ -10,38 +10,24 @@ spring:
         transaction:
           jta:
             platform: false
-  # 数据库连接信息
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     hikari:
-      # 连接池名称
       pool-name: HikariCP-H2
-      # 最小空闲连接数
       minimum-idle: 5
-      # 最大连接数
       maximum-pool-size: 20
-      # 连接超时时间（毫秒）
       connection-timeout: 10000
-      # 空闲连接存活时间（毫秒）
       idle-timeout: 30000
-      # 连接最大存活时间（毫秒）
       max-lifetime: 900000
-      # 自动提交
       auto-commit: true
-      # 连接测试查询
       connection-test-query: SELECT 1
-      # 验证连接的有效性
       validation-timeout: 1000
-      # 连接泄漏检测阈值（毫秒）
       leak-detection-threshold: 60000
-    # local环境jdbc配置
-    #url: jdbc:h2:mem:xxl-job;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE # 内存模式
-    url: jdbc:h2:file:~/tmp/xxl-job;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE # 文件模式
+    url: jdbc:h2:mem:xxl-job;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE # 内存模式
+#    url: jdbc:h2:file:~/tmp/xxl-job;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE # 文件模式
     username: root
     password: 1234
     driver-class-name: org.h2.Driver
-    # 每次启动程序,都会执行该SQL脚本
-    # 每次启动程序,都会执行该SQL脚本
   h2:
     console:
       enabled: true

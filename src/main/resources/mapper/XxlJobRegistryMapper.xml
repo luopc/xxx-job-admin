@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" 
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.xxl.job.admin.mapper.XxlJobRegistryMapper">
-	
+
 	<resultMap id="XxlJobRegistry" type="com.xxl.job.admin.model.XxlJobRegistry" >
 		<result column="id" property="id" />
 	    <result column="registry_group" property="registryGroup" />
@@ -22,9 +22,15 @@
 	<select id="findDead" parameterType="java.util.HashMap" resultType="java.lang.Integer" >
 		SELECT t.id
 		FROM xxl_job_registry AS t
-		WHERE t.update_time <![CDATA[ < ]]> DATE_ADD(#{nowTime},INTERVAL -#{timeout} SECOND)
+		WHERE t.update_time <![CDATA[ < ]]>
+		<if test="_databaseId == 'MySQL'">
+			DATE_ADD(#{nowTime}, INTERVAL -#{timeout} SECOND)
+		</if>
+		<if test="_databaseId == 'H2'">
+			DATEADD(SECOND, -CAST(#{timeout} AS INTEGER), NOW())
+		</if>
 	</select>
-	
+
 	<delete id="removeDead" parameterType="java.lang.Integer" >
 		DELETE FROM xxl_job_registry
 		WHERE id in
@@ -36,7 +42,13 @@
 	<select id="findAll" parameterType="java.util.HashMap" resultMap="XxlJobRegistry">
 		SELECT <include refid="Base_Column_List" />
 		FROM xxl_job_registry AS t
-		WHERE t.update_time <![CDATA[ > ]]> DATE_ADD(#{nowTime},INTERVAL -#{timeout} SECOND)
+		WHERE t.update_time <![CDATA[ > ]]>
+		<if test="_databaseId == 'MySQL'">
+			DATE_ADD(#{nowTime}, INTERVAL -#{timeout} SECOND)
+		</if>
+		<if test="_databaseId == 'H2'">
+			DATEADD(SECOND, -CAST(#{timeout} AS INTEGER), NOW())
+		</if>
 	</select>
 
 	<insert id="registrySaveOrUpdate" >

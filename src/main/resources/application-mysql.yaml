@@ -1,3 +1,7 @@
+xxl:
+  job:
+    shouldInitialize: true
+
 spring:
   jpa:
     open-in-view: false

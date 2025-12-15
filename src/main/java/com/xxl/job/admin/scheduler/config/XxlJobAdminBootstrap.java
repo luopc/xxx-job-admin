@@ -1,10 +1,10 @@
 package com.xxl.job.admin.scheduler.config;
 
-import com.xxl.job.admin.mapper.*;
-import com.xxl.job.admin.scheduler.alarm.JobAlarmer;
-import com.xxl.job.admin.scheduler.complete.JobCompleter;
-import com.xxl.job.admin.scheduler.thread.*;
-import com.xxl.job.admin.scheduler.trigger.JobTrigger;
+import  com.xxl.job.admin.mapper.*;
+import  com.xxl.job.admin.scheduler.thread.*;
+import  com.xxl.job.admin.scheduler.alarm.JobAlarmer;
+import  com.xxl.job.admin.scheduler.complete.JobCompleter;
+import  com.xxl.job.admin.scheduler.trigger.JobTrigger;
 import com.xxl.job.core.constant.Const;
 import com.xxl.job.core.openapi.ExecutorBiz;
 import com.xxl.tool.core.StringTool;
@@ -15,6 +15,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.servlet.context.ServletWebServerInitializedEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
 
@@ -50,6 +52,12 @@ public class XxlJobAdminBootstrap implements InitializingBean, DisposableBean {
         // start
         logger.info(">>>>>>>>>>> xxl-job admin starting: {}",this.shouldInitialize);
         if(this.shouldInitialize) doStart();
+    }
+
+    @EventListener(ServletWebServerInitializedEvent.class)
+    public void dataSourceInit() throws Exception {
+        logger.info(">>>>>>>>>>> xxl-job WebServer Initialized end...");
+        if(!this.shouldInitialize) doStart();
     }
 
     @Override
@@ -269,6 +277,7 @@ public class XxlJobAdminBootstrap implements InitializingBean, DisposableBean {
         return xxlJobLockMapper;
     }
 
+
     /*public DataSource getDataSource() {
         return dataSource;
     }*/
@@ -296,4 +305,5 @@ public class XxlJobAdminBootstrap implements InitializingBean, DisposableBean {
     public void setShouldInitialize(boolean shouldInitialize) {
         this.shouldInitialize = shouldInitialize;
     }
+
 }
